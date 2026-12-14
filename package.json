@@ -1,8 +1,8 @@
 {
-  "name": "minecraft",
-  "version": "0.2.0",
+  "name": "minecraft-offline-edition",
+  "version": "0.3.0",
   "private": true,
-  "description": "An independent Minecraft Java Edition launcher",
+  "description": "An independent offline voxel sandbox game",
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
@@ -11,7 +11,7 @@
     "build": "vite build"
   },
   "dependencies": {
-    "eml-lib": "^2.7.4"
+    "three": "^0.172.0"
   },
   "devDependencies": {
     "electron": "^33.2.1",
@@ -19,8 +19,8 @@
     "vite": "^6.0.5"
   },
   "build": {
-    "appId": "com.jonahegete.minecraftlauncher",
-    "productName": "Minecraft",
+    "appId": "com.jonahegete.minecraftoffline",
+    "productName": "Minecraft Offline Edition",
     "asar": true,
     "files": [
       "dist/**/*",
@@ -39,7 +39,7 @@
       "createStartMenuShortcut": true
     },
     "portable": {
-      "artifactName": "Minecraft-Portable.exe"
+      "artifactName": "Minecraft-Offline-Portable.exe"
     },
     "directories": {
       "output": "release"
