@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft</title>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="crosshair">+</div>
+  <div id="hud">
+    <div class="topline"><span id="status">Welt wird geladen …</span><button id="menuButton">☰</button></div>
+    <div id="health" class="meters">♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥</div>
+    <div id="hunger" class="meters">● ● ● ● ● ● ● ● ● ●</div>
+    <div id="hotbar"></div>
+    <div id="hint">WASD bewegen · Leertaste springen · Linksklick abbauen · Rechtsklick platzieren · E Inventar</div>
+  </div>
+  <section id="menu" class="panel hidden">
+    <h1>Minecraft</h1><p>Spielmenü</p>
+    <button id="resume">Weiter spielen</button>
+    <button id="inventoryButton">Inventar (E)</button>
+    <label>Spielername <input id="playerName" maxlength="16" value="Spieler"></label>
+    <label><input id="sound" type="checkbox" checked> Sound</label>
+    <p id="onlineStatus">Mehrspieler: Verbindung wird hergestellt …</p>
+    <button id="closeMenu">Schließen</button>
+  </section>
+  <section id="inventory" class="panel hidden">
+    <h2>Inventar</h2><div id="inventoryGrid"></div><button id="closeInventory">Schließen</button>
+  </section>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
