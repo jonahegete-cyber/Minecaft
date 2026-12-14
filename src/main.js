@@ -65,7 +65,7 @@ function makeAnimal(x,z){
  const head=new THREE.Mesh(new THREE.BoxGeometry(.42,.42,.42),animalMat);head.position.set(.48,.88,0);group.add(head);
  for(const side of [-1,1]){const eye=new THREE.Mesh(new THREE.BoxGeometry(.055,.07,.04),faceMat);eye.position.set(.68,.95,side*.12);group.add(eye)}
  for(let i=0;i<4;i++){const leg=new THREE.Mesh(new THREE.BoxGeometry(.14,.42,.14),animalMat);leg.position.set(i<2?-.25:.28,.25,i%2?-.15:.15);group.add(leg)}
- group.position.set(x,heightAt(Math.round(x),Math.round(z))+1,z);scene.add(group);animals.push({group,phase:Math.random()*6});
+ group.position.set(x,heightAt(Math.round(x),Math.round(z))+.5,z);scene.add(group);animals.push({group,phase:Math.random()*6});
 }
 makeAnimal(4,3);makeAnimal(-7,-5);makeAnimal(10,-8);
 const playerMeshes=new Map();
