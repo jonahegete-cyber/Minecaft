@@ -3,47 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111318">
-  <title>Minecraft</title>
+  <meta name="theme-color" content="#111820">
+  <title>Minecraft – Offline Edition</title>
 </head>
 <body>
-  <main class="launcher">
+  <main id="launcher" class="launcher">
     <aside class="sidebar">
-      <div class="brand"><div class="grass-icon"><span></span></div><div><strong>MINECRAFT</strong><small>JAVA EDITION</small></div></div>
+      <div class="brand"><div class="grass-icon"><span></span></div><div><strong>MINECRAFT</strong><small>OFFLINE EDITION</small></div></div>
       <div class="side-label">MENÜ</div>
-      <button class="nav active" id="homeNav">⌂ <span>Startseite</span></button>
-      <div class="sidebar-bottom"><span class="online-dot"></span> Eigener Minecraft-Launcher</div>
+      <div class="nav active">⌂ <span>Startseite</span></div>
+      <div class="sidebar-bottom"><span class="online-dot"></span> Einzelspieler · Offline</div>
     </aside>
     <section class="content">
-      <header class="topbar"><span>JAVA EDITION</span><div id="accountLabel">Nicht angemeldet</div></header>
+      <header class="topbar"><span>DEIN SPIEL · DEINE WELT</span><div class="offline-label">● OFFLINE-MODUS</div></header>
       <section class="hero">
         <div class="hero-copy">
-          <div class="eyebrow">DEIN SPIEL. DEIN START.</div>
+          <div class="eyebrow">KEIN KONTO. KEIN ZEITLIMIT.</div>
           <h1>MINECRAFT</h1>
-          <p>Die echte Minecraft Java Edition – direkt aus deinem eigenen Launcher gestartet.</p>
-          <div class="actions">
-            <button id="loginButton" class="secondary">Mit Microsoft anmelden</button>
-            <button id="playButton" class="primary" disabled><span>▶</span> SPIELEN</button>
-          </div>
-          <div class="version-row">
-            <label for="versionSelect">VERSION</label>
-            <select id="versionSelect"><option value="latest_release">Neueste stabile Version</option><option value="1.21.2">1.21.2</option><option value="1.21.1">1.21.1</option><option value="1.20.1">1.20.1</option></select>
-          </div>
+          <p>Erkunde deine eigene Blockwelt, sammle Materialien und baue, was du willst. Komplett offline und ohne Anmeldung.</p>
+          <div class="actions"><button id="playButton" class="primary"><span>▶</span> WELT SPIELEN</button></div>
+          <div class="feature-row"><span>▦ Einzelspieler</span><span>∞ Ohne Zeitlimit</span><span>⌁ Offline</span></div>
         </div>
-        <div class="pixel-scene" aria-hidden="true">
-          <div class="sun"></div><div class="mountain back"></div><div class="mountain front"></div>
-          <div class="ground"><div class="grass-line"></div></div>
-          <div class="cube c1"></div><div class="cube c2"></div><div class="cube c3"></div>
-        </div>
+        <div class="pixel-scene" aria-hidden="true"><div class="sun"></div><div class="mountain back"></div><div class="mountain front"></div><div class="ground"><div class="grass-line"></div></div><div class="cube c1"></div><div class="cube c2"></div><div class="cube c3"></div></div>
       </section>
-      <section class="status-card">
-        <div class="status-heading"><div><span class="status-indicator" id="statusIndicator"></span><strong id="statusTitle">Bereit</strong></div><span id="statusPercent"></span></div>
-        <p id="statusMessage">Melde dich an, um Minecraft Java Edition zu starten.</p>
-        <div class="progress-track"><div id="progressBar"></div></div>
+      <section class="info-grid">
+        <article class="info-card"><span class="card-icon">▦</span><div><strong>Deine eigene Welt</strong><p>Eine lokale Welt, die auf deinem PC bleibt.</p></div></article>
+        <article class="info-card"><span class="card-icon">∞</span><div><strong>Spielen ohne Limit</strong><p>Keine Demo-Uhr und keine Anmeldung.</p></div></article>
+        <article class="info-card"><span class="card-icon">⌘</span><div><strong>Einfach loslegen</strong><p>Welt starten und direkt bauen.</p></div></article>
       </section>
-      <footer><span>Inoffizieller Launcher · Nicht mit Mojang oder Microsoft verbunden</span><span id="launcherVersion">Minecraft Launcher 0.2.0</span></footer>
+      <footer><span>Eigenständiges Offline-Blockspiel · Nicht das offizielle Minecraft</span><span>Offline Edition 0.3.0</span></footer>
     </section>
   </main>
+  <section id="game" class="game hidden">
+    <div id="gameCanvas"></div>
+    <div class="hud-top"><div class="hud-brand">MINECRAFT <small>OFFLINE</small></div><div id="coords">X 0 · Y 0 · Z 0</div><button id="exitButton">MENÜ</button></div>
+    <div class="crosshair">+</div>
+    <div class="hud-bottom">
+      <div class="status-bars"><div><span>♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥</span><small>LEBEN</small></div><div><span>● ● ● ● ● ● ● ● ● ●</span><small>ENERGIE</small></div></div>
+      <div id="hotbar" class="hotbar">
+        <button class="slot selected" data-block="grass"><i class="block-icon grass-block"></i><small>1</small></button>
+        <button class="slot" data-block="dirt"><i class="block-icon dirt-block"></i><small>2</small></button>
+        <button class="slot" data-block="stone"><i class="block-icon stone-block"></i><small>3</small></button>
+        <button class="slot" data-block="wood"><i class="block-icon wood-block"></i><small>4</small></button>
+        <button class="slot" data-block="leaves"><i class="block-icon leaf-block"></i><small>5</small></button>
+      </div>
+      <div class="controls-hint">WASD Bewegen · Leertaste Springen · Linksklick Abbauen · Rechtsklick Platzieren · ESC Maus lösen</div>
+    </div>
+    <div id="pauseOverlay" class="pause-overlay hidden"><div><h2>PAUSE</h2><p>Drücke ESC, um weiterzuspielen.</p><button id="resumeButton" class="primary">WEITERSPIELEN</button><button id="pauseMenuButton" class="secondary">ZUM MENÜ</button></div></div>
+  </section>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
