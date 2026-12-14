@@ -3,30 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111318">
   <title>Minecraft</title>
 </head>
 <body>
-  <div id="game"></div>
-  <div id="crosshair">+</div>
-  <div id="hud">
-    <div class="topline"><span id="status">Welt wird geladen …</span><button id="menuButton">☰</button></div>
-    <div id="health" class="meters">♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥</div>
-    <div id="hunger" class="meters">● ● ● ● ● ● ● ● ● ●</div>
-    <div id="hotbar"></div>
-    <div id="hint">WASD bewegen · Leertaste springen · Linksklick abbauen · Rechtsklick platzieren · E Inventar</div>
-  </div>
-  <section id="menu" class="panel hidden">
-    <h1>Minecraft</h1><p>Spielmenü</p>
-    <button id="resume">Weiter spielen</button>
-    <button id="inventoryButton">Inventar (E)</button>
-    <label>Spielername <input id="playerName" maxlength="16" value="Spieler"></label>
-    <label><input id="sound" type="checkbox" checked> Sound</label>
-    <p id="onlineStatus">Mehrspieler: Verbindung wird hergestellt …</p>
-    <button id="closeMenu">Schließen</button>
-  </section>
-  <section id="inventory" class="panel hidden">
-    <h2>Inventar</h2><div id="inventoryGrid"></div><button id="closeInventory">Schließen</button>
-  </section>
+  <main class="launcher">
+    <aside class="sidebar">
+      <div class="brand"><div class="grass-icon"><span></span></div><div><strong>MINECRAFT</strong><small>JAVA EDITION</small></div></div>
+      <div class="side-label">MENÜ</div>
+      <button class="nav active" id="homeNav">⌂ <span>Startseite</span></button>
+      <div class="sidebar-bottom"><span class="online-dot"></span> Eigener Minecraft-Launcher</div>
+    </aside>
+    <section class="content">
+      <header class="topbar"><span>JAVA EDITION</span><div id="accountLabel">Nicht angemeldet</div></header>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">DEIN SPIEL. DEIN START.</div>
+          <h1>MINECRAFT</h1>
+          <p>Die echte Minecraft Java Edition – direkt aus deinem eigenen Launcher gestartet.</p>
+          <div class="actions">
+            <button id="loginButton" class="secondary">Mit Microsoft anmelden</button>
+            <button id="playButton" class="primary" disabled><span>▶</span> SPIELEN</button>
+          </div>
+          <div class="version-row">
+            <label for="versionSelect">VERSION</label>
+            <select id="versionSelect"><option value="latest_release">Neueste stabile Version</option><option value="1.21.2">1.21.2</option><option value="1.21.1">1.21.1</option><option value="1.20.1">1.20.1</option></select>
+          </div>
+        </div>
+        <div class="pixel-scene" aria-hidden="true">
+          <div class="sun"></div><div class="mountain back"></div><div class="mountain front"></div>
+          <div class="ground"><div class="grass-line"></div></div>
+          <div class="cube c1"></div><div class="cube c2"></div><div class="cube c3"></div>
+        </div>
+      </section>
+      <section class="status-card">
+        <div class="status-heading"><div><span class="status-indicator" id="statusIndicator"></span><strong id="statusTitle">Bereit</strong></div><span id="statusPercent"></span></div>
+        <p id="statusMessage">Melde dich an, um Minecraft Java Edition zu starten.</p>
+        <div class="progress-track"><div id="progressBar"></div></div>
+      </section>
+      <footer><span>Inoffizieller Launcher · Nicht mit Mojang oder Microsoft verbunden</span><span id="launcherVersion">Minecraft Launcher 0.2.0</span></footer>
+    </section>
+  </main>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
