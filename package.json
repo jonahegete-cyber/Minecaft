@@ -1,19 +1,17 @@
 {
   "name": "minecraft",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "A small original voxel sandbox game",
+  "description": "An independent Minecraft Java Edition launcher",
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "server": "node server/server.cjs",
     "make-icon": "python scripts/make_icon.py",
     "dist": "npm run build && npm run make-icon && electron-builder --win nsis portable --publish never",
     "build": "vite build"
   },
   "dependencies": {
-    "three": "^0.172.0",
-    "ws": "^8.18.0"
+    "eml-lib": "^2.7.4"
   },
   "devDependencies": {
     "electron": "^33.2.1",
@@ -21,22 +19,18 @@
     "vite": "^6.0.5"
   },
   "build": {
-    "appId": "com.minecraft.voxelsandbox",
+    "appId": "com.jonahegete.minecraftlauncher",
     "productName": "Minecraft",
     "asar": true,
     "files": [
       "dist/**/*",
       "electron/**/*",
-      "server/**/*",
-      "package.json"
+      "package.json",
+      "node_modules/**/*"
     ],
-    "extraResources": [],
     "win": {
       "icon": "assets/minecraft.ico",
-      "target": [
-        "nsis",
-        "portable"
-      ]
+      "target": ["nsis", "portable"]
     },
     "nsis": {
       "oneClick": false,
