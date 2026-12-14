@@ -8,7 +8,8 @@
     "dev": "vite --host 0.0.0.0",
     "server": "node server/server.cjs",
     "make-icon": "python scripts/make_icon.py",
-    "dist": "npm run make-icon && electron-builder --win nsis portable"
+    "dist": "npm run build && npm run make-icon && electron-builder --win nsis portable",
+    "build": "vite build"
   },
   "dependencies": {
     "three": "^0.172.0",
@@ -23,16 +24,31 @@
     "appId": "com.minecraft.voxelsandbox",
     "productName": "Minecraft",
     "asar": true,
-    "files": ["dist/**/*", "electron/**/*", "server/**/*", "package.json"],
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "server/**/*",
+      "package.json"
+    ],
     "extraResources": [],
-    "win": { "icon": "assets/minecraft.ico", "target": ["nsis", "portable"] },
+    "win": {
+      "icon": "assets/minecraft.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
     },
-    "portable": { "artifactName": "Minecraft-Portable.exe" },
-    "directories": { "output": "release" }
+    "portable": {
+      "artifactName": "Minecraft-Portable.exe"
+    },
+    "directories": {
+      "output": "release"
+    }
   }
 }
