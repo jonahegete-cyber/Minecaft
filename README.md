@@ -1,32 +1,23 @@
-# Minecraft
+# Minecraft Offline Edition
 
-Ein eigenständiges, kleines 3D-Block-Sandbox-Spiel mit prozeduraler Welt.
+A small, independent offline voxel sandbox built with Electron, Vite and Three.js.
 
-## Funktionen im aktuellen Prototyp
-- 3D-Welt mit Gras, Erde, Stein, Holz, Blättern und Sand
-- Blöcke abbauen und platzieren
-- Hotbar und Inventar mit sammelbaren Block-Drops
-- Lebens- und Hungeranzeige (Prototyp-HUD)
-- einfache Tiere mit Gesichtern
-- WASD-Bewegung, Springen und Maussteuerung
-- experimenteller Mehrspieler-Server über WebSocket
+## Features
+- No account or sign-in required
+- Offline single-player gameplay
+- Procedural block terrain
+- First-person movement, jumping, block mining and placement
+- Local-only play; no online multiplayer
 
-## Starten (Windows / Entwicklung)
-```bash
-npm install
-npm run server
-npm run dev
-```
-Öffne danach http://localhost:5173.
+## Important
+This is an original voxel sandbox project. It is **not** the official Minecraft Java Edition and does not include Mojang/Microsoft game files, assets, or services.
 
-## Windows-EXE bauen
-```bash
-npm install
-npm run dist
-```
-Die portable EXE und der Installer werden im Ordner `release/` erzeugt.
+## Development
+- Node.js 22+
+- `npm install`
+- `npm run dev`
 
-GitHub Actions baut bei jedem Push auf `main` automatisch Windows-Dateien als Workflow-Artefakt. Für eine GitHub-Release-Version ein Tag wie `v0.1.0` erstellen.
-
-## Hinweis
-Dies ist ein früher, eigenständiger Prototyp und kein vollständiger Ersatz für Minecraft. Der Mehrspieler-Modus ist derzeit ein technischer Grundaufbau; Weltänderungen, dauerhafte Welten, Anmeldung und öffentlicher Serverbetrieb sind noch nicht implementiert.
+## Windows build
+- `npm install`
+- `npm run dist`
+- Output: `release/`
